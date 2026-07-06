@@ -1,0 +1,62 @@
+﻿@model ConcertHub.Models.BookingViewModel
+@{
+    ViewData["Title"] = "Бронювання квитків";
+}
+
+<div class="container mt-5" style="max-width: 600px;">
+    <h2 class="text-center mb-4">🎵 Музичний Фестиваль 2026</h2>
+
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert alert-info">@ViewBag.Message</div>
+    }
+    @if (ViewBag.SuccessMessage != null)
+    {
+        <div class="alert alert-success">@ViewBag.SuccessMessage</div>
+    }
+
+    <div class="card p-4 shadow-sm mb-4">
+        <div class="mb-3 text-center">
+            <a asp-controller="Booking" asp-action="ViewLayout" target="_blank" class="btn btn-outline-secondary w-100">
+                🔍 Переглянути схему залу
+            </a>
+        </div>
+
+        <div class="mb-4">
+            <form asp-controller="Booking" asp-action="BookFanZone" method="post">
+                <button type="submit" class="btn btn-primary w-100">
+                    🔥 Забронювати фан-зону
+                </button>
+            </form>
+        </div>
+
+        <hr />
+
+        <h4 class="mt-3 mb-3">Оформлення замовлення</h4>
+        <form asp-controller="Booking" asp-action="ProcessPayment" method="post">
+            <div class="mb-3">
+                <label class="form-label">Тип квитка</label>
+                <select asp-for="TicketType" class="form-select">
+                    <option value="VIP">VIP-зона</option>
+                    <option value="Фан-зона">Фан-зона</option>
+                    <option value="Стандарт">Стандарт (Сидячі місця)</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Кількість</label>
+                <input asp-for="Quantity" type="number" class="form-control" min="1" max="10" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email для квитків</label>
+                <input asp-for="CustomerEmail" type="email" class="form-control" placeholder="example@mail.com" />
+                <span asp-validation-for="CustomerEmail" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 btn-lg mt-2">
+                💳 Оплатити замовлення
+            </button>
+        </form>
+    </div>
+</div>
